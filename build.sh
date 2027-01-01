@@ -14,6 +14,7 @@ yes | $SDK "platform-tools" "platforms;android-36" "build-tools;35.0.0"
 echo "STEP2 SDK READY"
 ls ~/.buildozer/android/platform/android-sdk/build-tools/
 cd /home/user/hostcwd
-echo y | buildozer  android debug
+echo y | buildozer android debug > /tmp/build.log 2>&1
 echo "STEP3 DONE"
+tail -n 80 /tmp/build.log
 ls bin/
