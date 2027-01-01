@@ -1,5 +1,6 @@
 #!/bin/bash
 set +e
+export HOME=/home/user
 echo "STEP1 SDK DOWNLOAD"
 mkdir -p ~/.buildozer/android/platform/android-sdk/cmdline-tools
 cd /tmp
@@ -16,5 +17,6 @@ ls ~/.buildozer/android/platform/android-sdk/build-tools/
 cd /home/user/hostcwd
 echo y | buildozer android debug > /tmp/build.log 2>&1
 echo "STEP3 DONE"
-tail -n 80 /tmp/build.log
+grep -i -n "error\|exception\|failed\|no such" /tmp/build.log | tail -n 50
+tail -n 30 /tmp/build.log
 ls bin/
