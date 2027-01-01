@@ -10,7 +10,7 @@ chmod -R +x ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin
 ln -s ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest ~/.buildozer/android/platform/android-sdk/tools
 SDK=~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager
 yes | $SDK --licenses
-yes | $SDK "platform-tools" "platforms;android-33" "build-tools;35.0.0"
+yes | $SDK "platform-tools" "platforms;android-36" "build-tools;35.0.0"
 echo "STEP2 SDK READY"
 ls ~/.buildozer/android/platform/android-sdk/build-tools/
 cd /home/user/hostcwd
