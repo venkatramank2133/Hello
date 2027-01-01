@@ -8,7 +8,7 @@ jobs:
 
       - name: Build APK
         run: |
-          docker run --rm --entrypoint bash \
+           docker run --rm -e BUILDOZER_WARN_ON_ROOT=0 --entrypoint bash \
             -v ${{ github.workspace }}:/home/user/hostcwd \
             ghcr.io/kivy/buildozer:latest \
             -c "buildozer -v android debug || true; SDK=\$(find ~/.buildozer -name sdkmanager | head -1); yes | \$SDK --licenses; yes | \$SDK 'build-tools;35.0.0'; buildozer -v android debug"
