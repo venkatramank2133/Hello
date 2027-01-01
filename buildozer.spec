@@ -12,7 +12,7 @@ log_level = 1
 android.skip_update = True
 android.accept_sdk_license = True
 android.archs = arm64-v8a
-android.api = 36
+android.api = 34
 android.minapi = 24
 
 [buildozer]
