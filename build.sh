@@ -17,5 +17,6 @@ ls ~/.buildozer/android/platform/android-sdk/build-tools/
 cd /home/user/hostcwd
 echo y | buildozer android debug > /tmp/build.log 2>&1
 echo "STEP3 DONE"
-head -n 40 /tmp/build.log
-ls bin/
+tail -n 100 /tmp/build.log
+ls -la bin/
+find . -name "*.apk"
