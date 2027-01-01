@@ -10,7 +10,7 @@ jobs:
           docker run --rm --entrypoint bash \
             -v ${{ github.workspace }}:/home/user/hostcwd \
             ghcr.io/kivy/buildozer:latest \
-            -c "yes | buildozer -v android debug || true; SDK=\$(find ~/.buildozer -name sdkmanager | head -1); yes | \$SDK --licenses; yes | \$SDK 'build-tools;35.0.0'; yes | buildozer -v android debug"
+            build.sh
       - uses: actions/upload-artifact@v4
         with:
           name: hello-apk
