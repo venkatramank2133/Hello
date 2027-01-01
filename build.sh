@@ -3,8 +3,8 @@ set +e
 echo "STEP1 SDK DOWNLOAD"
 mkdir -p ~/.buildozer/android/platform/android-sdk/cmdline-tools
 cd /tmp
-wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O sdk.zip
-unzip -q sdk.zip
+python3 -c "import urllib.request; urllib.request.urlretrieve('https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip','sdk.zip')"
+python3 -m zipfile -e sdk.zip .
 mv cmdline-tools ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest
 SDK=~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager
 yes | $SDK --licenses
