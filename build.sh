@@ -7,6 +7,7 @@ python3 -c "import urllib.request; urllib.request.urlretrieve('https://dl.google
 python3 -m zipfile -e sdk.zip .
 mv cmdline-tools ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest
 chmod -R +x ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin
+ln -s ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest ~/.buildozer/android/platform/android-sdk/tools
 SDK=~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager
 yes | $SDK --licenses
 yes | $SDK "platform-tools" "platforms;android-33" "build-tools;35.0.0"
